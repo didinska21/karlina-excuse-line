@@ -30,4 +30,17 @@ Output SHA-256:
 4ca7f73761f6b1c4681c590d40405884ffd26723c2846ddf4de7d0c884b54fa2
 ```
 
+## Verification
+
+Two separate runs of `python3 main.py`, with `/output/entry.txt` deleted between
+runs, produced these results:
+
+| Run | Characters | UTF-8 bytes | SHA-256 |
+| --- | --- | --- | --- |
+| 1 | 108 | 108 | `4ca7f73761f6b1c4681c590d40405884ffd26723c2846ddf4de7d0c884b54fa2` |
+| 2 | 108 | 108 | `4ca7f73761f6b1c4681c590d40405884ffd26723c2846ddf4de7d0c884b54fa2` |
+
+Both outputs decoded as UTF-8 and contained exactly one nonblank line, with no
+trailing newline. Their hashes match byte for byte.
+
 Licensed under the MIT License; see [LICENSE](LICENSE).
